@@ -19,6 +19,12 @@ jobs:
           $ErrorActionPreference = "Stop"
           .\install.ps1
 
+      - name: Run the published one-liner
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          irm https://raw.githubusercontent.com/Codingishardlol/freebuff-windows-core2/main/install.ps1 | iex
+
       - name: Check the installed files
         shell: pwsh
         run: |
