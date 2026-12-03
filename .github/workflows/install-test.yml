@@ -1,0 +1,39 @@
+name: Test the Freebuff installer
+
+on:
+  push:
+    branches: [test-installer]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Run the installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          irm https://raw.githubusercontent.com/Codingishardlol/freebuff-windows-core2/main/install.ps1 | iex
+
+      - name: Check the installed files
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $dir = Join-Path $env:LOCALAPPDATA "core2\freebuff"
+          Get-ChildItem $dir | Format-Table Name, Length
+
+          $fb = Join-Path $dir "freebuff.exe"
+          $version = (& $fb --version 2>&1 | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0) { throw "freebuff --version failed: $version" }
+          Write-Host "freebuff --version: $version"
+
+          $wasm = Join-Path $dir "tree-sitter.wasm"
+          if (-not (Test-Path $wasm)) { throw "tree-sitter.wasm is missing" }
+
+          $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+          if ($userPath -notlike "*$dir*") { throw "The install folder was not added to the user PATH." }
+          Write-Host "Installer smoke test passed."
