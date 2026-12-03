@@ -1,8 +1,6 @@
 name: Test the Freebuff installer
 
 on:
-  push:
-    branches: [test-installer]
   workflow_dispatch:
 
 permissions:

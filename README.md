@@ -12,7 +12,7 @@ Run this in PowerShell:
 irm https://raw.githubusercontent.com/Codingishardlol/freebuff-windows-core2/main/install.ps1 | iex
 ```
 
-The installer downloads both files from the [test release](https://github.com/Codingishardlol/freebuff-windows-core2/releases/tag/freebuff-0.2.38-penryn-test), verifies their SHA-256 hashes, checks the WebAssembly file, runs `freebuff --version` and `freebuff --help` to prove the Penryn runtime starts, installs to `%LOCALAPPDATA%\core2\freebuff`, and adds that folder to your user PATH.
+The installer downloads both files from the [test release](https://github.com/Codingishardlol/freebuff-windows-core2/releases/tag/freebuff-0.2.38-penryn-test2), verifies their SHA-256 hashes, checks the WebAssembly file, runs `freebuff --version` and `freebuff --help` to prove the Penryn runtime starts, installs to `%LOCALAPPDATA%\core2\freebuff`, and adds that folder to your user PATH.
 
 Then open a **new** PowerShell window and run:
 
@@ -24,7 +24,7 @@ The installer cannot open the interactive TUI. If the checks pass, run `freebuff
 
 ### Manual install
 
-Download both files from the [test release](https://github.com/Codingishardlol/freebuff-windows-core2/releases/tag/freebuff-0.2.38-penryn-test):
+Download both files from the [test release](https://github.com/Codingishardlol/freebuff-windows-core2/releases/tag/freebuff-0.2.38-penryn-test2):
 
 - `freebuff.exe`
 - `tree-sitter.wasm`

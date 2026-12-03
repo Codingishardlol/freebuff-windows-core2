@@ -11,13 +11,13 @@ if ($running) {
     throw "Freebuff is running. Close it, then run the installer again."
 }
 
-$tag = "freebuff-0.2.38-penryn-test"
+$tag = "freebuff-0.2.38-penryn-test2"
 $base = "https://github.com/Codingishardlol/freebuff-windows-core2/releases/download/$tag"
 $dir = Join-Path $env:LOCALAPPDATA "core2\freebuff"
 New-Item -ItemType Directory -Force $dir | Out-Null
 
 $files = [ordered]@{
-    "freebuff.exe"     = "74ba7ea9dc535d15e07a9bed0e84b766fcadbc02958a2e94254779dd1701cd45"
+    "freebuff.exe"     = "40bb3caabdd492113deb0bb35994267622604155f21bbd27297dacd78abd6eb0"
     "tree-sitter.wasm" = "f38dcc4b43b818f9a0785bc1c6d5611a75ac4cdd428ff3f02757c34ca4e46d7f"
 }
 
