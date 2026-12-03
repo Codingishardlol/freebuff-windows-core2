@@ -6,7 +6,7 @@ Stock Freebuff binaries are built with Bun targeting Nehalem/Haswell and can cra
 
 ## Test build
 
-Download both files from the test release:
+Download both files from the [freebuff-0.2.38-penryn-test release](https://github.com/Codingishardlol/freebuff-windows-core2/releases/tag/freebuff-0.2.38-penryn-test):
 
 - `freebuff.exe`
 - `tree-sitter.wasm`
