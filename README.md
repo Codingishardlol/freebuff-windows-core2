@@ -4,9 +4,27 @@ Unofficial Windows x64 build of **Freebuff 0.2.38** for Intel Core 2 CPUs with S
 
 Stock Freebuff binaries are built with Bun targeting Nehalem/Haswell and can crash with `0xC000001D` on Penryn. This build embeds the Penryn Bun **1.4.4** runtime.
 
-## Test build
+## Install
 
-Download both files from the [freebuff-0.2.38-penryn-test release](https://github.com/Codingishardlol/freebuff-windows-core2/releases/tag/freebuff-0.2.38-penryn-test):
+Run this in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/Codingishardlol/freebuff-windows-core2/main/install.ps1 | iex
+```
+
+The installer downloads both files from the [test release](https://github.com/Codingishardlol/freebuff-windows-core2/releases/tag/freebuff-0.2.38-penryn-test), verifies their SHA-256 hashes, checks the WebAssembly file, runs `freebuff --version` and `freebuff --help` to prove the Penryn runtime starts, installs to `%LOCALAPPDATA%\core2\freebuff`, and adds that folder to your user PATH.
+
+Then open a **new** PowerShell window and run:
+
+```powershell
+freebuff
+```
+
+The installer cannot open the interactive TUI. If the checks pass, run `freebuff` and try a small task in a test project.
+
+### Manual install
+
+Download both files from the [test release](https://github.com/Codingishardlol/freebuff-windows-core2/releases/tag/freebuff-0.2.38-penryn-test):
 
 - `freebuff.exe`
 - `tree-sitter.wasm`
@@ -25,8 +43,6 @@ Then run:
 .\freebuff.exe
 ```
 
-If `--version` works, try a small task in a test project.
-
 ## Build details
 
 - Source: `CodebuffAI/freebuff` `main`
@@ -39,5 +55,7 @@ If `--version` works, try a small task in a test project.
 
 - This is a community test build, not an official Freebuff release.
 - It still uses Freebuff's account, quota and ad-supported service; nothing is bypassed.
+- The installer verifies that the binary starts, not the interactive TUI. Run `freebuff` and try a small task after installing.
 - Do not run `freebuff update` or the official installer on this copy — it may replace the Penryn runtime with a stock build.
+- If the official Freebuff launcher is installed, remove it or make sure `%LOCALAPPDATA%\core2\freebuff` comes first on PATH.
 - Windows may warn because the binary is unsigned.
