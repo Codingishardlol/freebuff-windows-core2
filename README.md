@@ -49,6 +49,7 @@ Then run:
 - `FREEBUFF_MODE=true`
 - `OVERRIDE_TARGET=bun-windows-x64`
 - `BUN_COMPILE_EXECUTABLE_PATH` = Penryn Bun 1.4.4
+- Freebuff's official public `NEXT_PUBLIC_*` client configuration baked in
 - Output: `freebuff.exe` + `tree-sitter.wasm`
 
 ## Limits
